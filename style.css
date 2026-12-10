@@ -1,0 +1,385 @@
+/* ==========================================
+   1. RESET & LAYOUT DASAR
+   ========================================== */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, sans-serif;
+}
+
+html, body {
+    width: 100%;
+    height: 100%;
+    overflow: hidden; 
+    background-color: #0b0f19;
+    color: #ffffff;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    user-select: none;
+}
+
+.hidden {
+    display: none !important;
+}
+
+/* ==========================================
+   2. KONTROL AUDIO LAB
+   ========================================== */
+#audio-control-bar {
+    position: fixed;
+    top: 15px;
+    right: 15px;
+    z-index: 10000;
+}
+
+#toggle-sound-btn {
+    background: rgba(15, 23, 42, 0.85);
+    color: #f1c40f;
+    border: 1px solid #f1c40f;
+    padding: 6px 14px;
+    border-radius: 20px;
+    font-size: 13px;
+    font-weight: bold;
+    cursor: pointer;
+    backdrop-filter: blur(4px);
+    transition: all 0.2s ease;
+}
+
+#toggle-sound-btn:hover {
+    background: #f1c40f;
+    color: #0f172a;
+}
+
+/* ==========================================
+   3. PHASER CANVAS
+   ========================================== */
+#game-container {
+    width: 100vw;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+}
+
+canvas {
+    display: block;
+    max-width: 100%;
+    max-height: 100%;
+    box-shadow: 0 0 35px rgba(0, 0, 0, 0.95);
+    border-radius: 4px;
+}
+
+/* ==========================================
+   4. MODAL & POP-UP CARD
+   ========================================= */
+#pretest-modal-container,
+#posttest-modal-container,
+#report-modal-container,
+#sus-modal-container,
+#editor-container, 
+#equipment-container, 
+#weapon-selection-container {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 92%; 
+    max-width: 540px; 
+    max-height: 92vh; 
+    overflow-y: auto !important;  
+    background: rgba(15, 23, 42, 0.97);
+    border: 2px solid #f1c40f;
+    border-radius: 14px;
+    padding: 22px; 
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.9);
+    z-index: 1000;
+    color: #ffffff;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-thumb { background: #f1c40f; border-radius: 4px; }
+
+/* ==========================================
+   5. STYLING ASESMEN PRE-TEST & POST-TEST
+   ========================================== */
+.test-header {
+    margin-bottom: 15px;
+    border-bottom: 1px solid #334155;
+    padding-bottom: 10px;
+}
+
+.test-header h2 {
+    font-size: 1.25rem;
+    color: #f1c40f;
+    margin: 6px 0 4px 0;
+}
+
+.test-header p {
+    font-size: 0.88rem;
+    color: #94a3b8;
+}
+
+.student-identity-inputs {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-bottom: 15px;
+}
+
+.student-identity-inputs input {
+    width: 100%;
+    padding: 10px;
+    border-radius: 6px;
+    border: 1px solid #475569;
+    background: #090d16;
+    color: white;
+    font-weight: bold;
+    font-size: 0.95rem;
+}
+
+.student-identity-inputs input:focus {
+    outline: none;
+    border-color: #38bdf8;
+    box-shadow: 0 0 8px rgba(56, 189, 248, 0.3);
+}
+
+.question-item {
+    background: #1e293b;
+    border: 1px solid #334155;
+    border-radius: 8px;
+    padding: 12px;
+    margin-bottom: 12px;
+}
+
+.question-text {
+    font-size: 0.92rem;
+    font-weight: 600;
+    color: #f8fafc;
+    margin-bottom: 10px;
+    line-height: 1.4;
+}
+
+.options-group {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.option-label {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: #0f172a;
+    padding: 8px 12px;
+    border-radius: 6px;
+    border: 1px solid #334155;
+    cursor: pointer;
+    font-size: 0.86rem;
+    color: #cbd5e1;
+    transition: background 0.15s, border-color 0.15s;
+}
+
+.option-label:hover {
+    background: #1e293b;
+    border-color: #38bdf8;
+}
+
+.option-label input[type="radio"] {
+    accent-color: #f1c40f;
+    cursor: pointer;
+}
+
+/* ==========================================
+   6. BADGE & RINGKASAN AKADEMIK N-GAIN
+   ========================================== */
+.badge {
+    font-size: 11px;
+    font-weight: bold;
+    padding: 3px 8px;
+    border-radius: 4px;
+    background-color: #1e3a8a;
+    color: #93c5fd;
+    border: 1px solid #3b82f6;
+    text-transform: uppercase;
+}
+
+.badge.bloom {
+    background-color: #4c1d95;
+    color: #d8b4fe;
+    border-color: #8b5cf6;
+}
+
+.academic-summary-box {
+    background: #1e293b;
+    border: 1px solid #334155;
+    border-radius: 10px;
+    padding: 15px;
+    margin-bottom: 18px;
+    text-align: left;
+    font-size: 0.9rem;
+    line-height: 1.6;
+}
+
+.gain-badge-large {
+    display: inline-block;
+    padding: 4px 10px;
+    border-radius: 6px;
+    font-weight: bold;
+    font-size: 0.95rem;
+    margin-top: 4px;
+}
+
+.gain-high { background: rgba(34, 197, 94, 0.2); color: #4ade80; border: 1px solid #22c55e; }
+.gain-medium { background: rgba(56, 189, 248, 0.2); color: #38bdf8; border: 1px solid #0284c7; }
+.gain-low { background: rgba(244, 63, 94, 0.2); color: #fb7185; border: 1px solid #f43f5e; }
+
+/* Status Messages */
+.status-msg-error {
+    color: #f87171;
+    font-size: 12px;
+    font-weight: bold;
+    margin-top: 8px;
+}
+
+.status-msg-sync {
+    font-size: 13px;
+    margin-top: 12px;
+    font-weight: bold;
+}
+
+/* ==========================================
+   7. EDITOR KODE & TOMBOL
+   ========================================== */
+.competency-badge-bar {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 10px;
+}
+
+#problem-title {
+    color: #f1c40f;
+    font-size: 1.25rem; 
+    margin-bottom: 6px;
+    font-weight: 700;
+}
+
+#problem-desc {
+    font-size: 0.92rem; 
+    color: #cbd5e1;
+    margin-bottom: 12px;
+    line-height: 1.45;
+}
+
+.CodeMirror {
+    height: 180px !important; 
+    border-radius: 8px;
+    font-size: 14px; 
+    margin-bottom: 12px;
+    border: 1px solid #334155;
+}
+
+#console-output {
+    background-color: #090d16;
+    border: 1px solid #334155;
+    border-radius: 8px;
+    padding: 12px;
+    font-family: 'Consolas', 'Courier New', Courier, monospace;
+    font-size: 0.88rem; 
+    min-height: 70px;
+    max-height: 130px;
+    overflow-y: auto;
+    white-space: pre-wrap;
+    margin-top: 12px;
+    line-height: 1.4;
+}
+
+.editor-buttons {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.btn {
+    width: 100%;
+    padding: 10px 14px;
+    border: none;
+    border-radius: 6px;
+    font-weight: 700;
+    font-size: 0.95rem;
+    cursor: pointer;
+    transition: transform 0.1s, opacity 0.2s, background-color 0.2s;
+}
+
+.btn:active { transform: scale(0.98); }
+.btn-run { background-color: #2ecc71; color: #0b1320; }
+.btn-run:hover { background-color: #27ae60; }
+.btn-hint { background-color: #f39c12; color: #0b1320; }
+.btn-hint:hover { background-color: #d35400; }
+.btn-reset { background-color: #475569; color: #f8fafc; }
+.btn-reset:hover { background-color: #334155; }
+
+/* Kartu Pusaka */
+.equip-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.equip-card {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    background: #1e293b;
+    border: 1.5px solid #3b82f6;
+    border-radius: 10px;
+    padding: 12px;
+    cursor: pointer;
+    transition: transform 0.2s, border-color 0.2s, background 0.2s;
+}
+
+.equip-card:hover {
+    background: #334155;
+    border-color: #f1c40f;
+    transform: translateY(-2px);
+}
+
+.equip-icon { font-size: 32px; }
+.equip-info h3 { font-size: 15px; color: #f1c40f; margin-bottom: 4px; }
+.equip-info p { font-size: 12px; color: #cbd5e1; line-height: 1.35; }
+
+/* ==========================================
+   8. ANGKET LIKERT (SUS)
+   ========================================== */
+.likert-row { display: flex; gap: 6px; }
+.likert-row label {
+    flex: 1;
+    text-align: center;
+    background: #0f172a;
+    border: 1px solid #334155;
+    border-radius: 6px;
+    padding: 6px 0;
+    cursor: pointer;
+    font-size: 0.85rem;
+    color: #cbd5e1;
+    transition: border-color 0.15s;
+}
+.likert-row label:hover { border-color: #38bdf8; }
+.likert-row input { display: block; margin: 0 auto 2px; accent-color: #f1c40f; cursor: pointer; }
+.likert-legend { display: flex; justify-content: space-between; font-size: 11px; color: #94a3b8; margin-top: 4px; }
+#susFeedback {
+    width: 100%;
+    min-height: 70px;
+    padding: 10px;
+    border-radius: 6px;
+    border: 1px solid #475569;
+    background: #090d16;
+    color: white;
+    font-size: 0.9rem;
+    resize: vertical;
+    user-select: text;
+}
+#susFeedback:focus { outline: none; border-color: #38bdf8; }
