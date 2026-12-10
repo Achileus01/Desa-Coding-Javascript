@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Desa Coding: Petualangan Algoritma Sihir</title>
+  
+  <!-- CodeMirror CSS & Theme -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.13/codemirror.min.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.13/theme/dracula.min.css" />
+  
+  <!-- CodeMirror JS & JavaScript Mode -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.13/codemirror.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.13/mode/javascript/javascript.min.js"></script>
+  <script type="module" crossorigin src="./assets/index-CEOUdrdh.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-Cxq56oQk.css">
+</head>
+<body>
+
+  <!-- Kontrol Audio Cepat & Reset Sesi (Ergonomi Lab Komputer) -->
+  <div id="audio-control-bar">
+    <button id="toggle-sound-btn" title="Nyalakan/Matikan Suara">🔊 Audio: Aktif</button>
+    <button id="reset-session-btn" title="Hapus sesi tersimpan dan mulai ulang" style="background: rgba(239, 68, 68, 0.25); color: #fca5a5; border: 1px solid #ef4444; padding: 6px 12px; border-radius: 20px; font-size: 12px; font-weight: bold; cursor: pointer; backdrop-filter: blur(4px); margin-left: 6px; transition: all 0.2s ease;">🔄 Mulai Baru</button>
+  </div>
+
+  <!-- Container Utama Canvas Phaser -->
+  <div id="game-container"></div>
+
+  <!-- ========================================== -->
+  <!-- MODAL 1: PRE-TEST (IDENTITAS & TES AWAL)   -->
+  <!-- ========================================== -->
+  <div id="pretest-modal-container">
+    <div class="test-card-box">
+      <div class="test-header">
+        <span class="badge" style="background:#0284c7; color:#e0f2fe;">Tahap 1: Asesmen Awal</span>
+        <h2>📝 Pre-Test: Konsep Dasar Koding</h2>
+        <p>Lengkapi identitas dan jawablah seluruh pertanyaan sebelum memulai petualangan sihir.</p>
+      </div>
+
+      <div class="student-identity-inputs">
+        <input type="text" id="prePlayerName" placeholder="Nama Lengkap Siswa" required />
+        <input type="text" id="prePlayerClass" placeholder="Kelas / Kelompok Belajar" required />
+      </div>
+
+      <div id="pretest-questions-wrapper">
+        <!-- Soal Pre-Test akan digenerate otomatis lewat main.js -->
+      </div>
+
+      <button id="submitPreTestBtn" class="btn btn-run" style="margin-top: 15px;">Mulai Petualangan Game 🚀</button>
+      <p id="preTestError" class="status-msg-error"></p>
+    </div>
+  </div>
+
+  <!-- ========================================== -->
+  <!-- MODAL 2: EDITOR KODE SINKRON               -->
+  <!-- ========================================== -->
+  <div id="editor-container" class="hidden">
+    <div class="editor-box">
+      <div class="competency-badge-bar">
+        <span id="topic-badge" class="badge">Topik: Dasar</span>
+        <span id="bloom-badge" class="badge bloom">Tingkat: C2</span>
+      </div>
+
+      <h2 id="problem-title">Judul Tantangan</h2>
+      <p id="problem-desc">Deskripsi tantangan...</p>
+
+      <textarea id="code-input"></textarea>
+
+      <div class="editor-buttons">
+        <button id="run-btn" class="btn btn-run">🚀 Jalankan Mantra</button>
+        <button id="hint-btn" class="btn btn-hint">💡 Petunjuk (-5 Skor)</button>
+        <button id="reset-code-btn" class="btn btn-reset">🔄 Reset Kode Awal</button>
+      </div>
+
+      <div id="console-output">Menunggu mantra dirapalkan...</div>
+    </div>
+  </div>
+
+  <!-- ========================================== -->
+  <!-- MODAL 3: PEMILIHAN PUSAKA                  -->
+  <!-- ========================================== -->
+  <div id="equipment-container" class="hidden">
+    <div class="equip-box">
+      <h2 style="color: #f1c40f;">🏆 Fasilitas Pusaka Sihir</h2>
+      <p style="color: #cbd5e1; font-size: 14px; margin-bottom: 15px;">
+        Pilihlah salah satu pusaka kuno untuk memodifikasi strategi belajarmu:
+      </p>
+      <div class="equip-grid">
+        <div class="equip-card" data-item="Tongkat Sihir Elemen">
+          <div class="equip-icon">🪄</div>
+          <div class="equip-info">
+            <h3>Tongkat Sihir Elemen</h3>
+            <p><strong>Efek:</strong> Bonus +10 Skor tambahan tiap kali menyelesaikan tantangan.</p>
+          </div>
+        </div>
+        <div class="equip-card" data-item="Kitab Mantra Kuno">
+          <div class="equip-icon">📖</div>
+          <div class="equip-info">
+            <h3>Kitab Mantra Kuno</h3>
+            <p><strong>Efek:</strong> Membuka petunjuk (hints) secara gratis tanpa penalti pengurangan skor.</p>
+          </div>
+        </div>
+        <div class="equip-card" data-item="Jubah Pelindung Arcane">
+          <div class="equip-icon">🛡️</div>
+          <div class="equip-info">
+            <h3>Jubah Pelindung Arcane</h3>
+            <p><strong>Efek:</strong> Kebal terhadap penalti pengurangan skor saat terjadi kesalahan sintaks.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================== -->
+  <!-- MODAL 4: POST-TEST (ASESMEN AKHIR)         -->
+  <!-- ========================================== -->
+  <div id="posttest-modal-container" class="hidden">
+    <div class="test-card-box">
+      <div class="test-header">
+        <span class="badge" style="background:#16a34a; color:#f0fdf4;">Tahap Akhir: Evaluasi Belajar</span>
+        <h2>🎯 Post-Test: Uji Pemahaman Akhir</h2>
+        <p>Buktikan pemahaman yang telah kamu peroleh dari petualangan Desa Coding!</p>
+      </div>
+
+      <div id="posttest-questions-wrapper">
+        <!-- Soal Post-Test akan digenerate otomatis lewat main.js -->
+      </div>
+
+      <button id="submitPostTestBtn" class="btn btn-run" style="margin-top: 15px;">Kumpulkan Jawaban Post-Test ✅</button>
+      <p id="postTestError" class="status-msg-error"></p>
+    </div>
+  </div>
+
+  <!-- ========================================== -->
+  <!-- MODAL 4B: INSTRUMEN EVALUASI KEGUNAAN (SUS) -->
+  <!-- ========================================== -->
+  <div id="sus-modal-container" class="hidden">
+    <div class="test-card-box sus-evaluation-card">
+      <div class="test-header sus-header">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+          <span class="badge" style="background:#7c3aed; color:#f5f3ff;">Instrumen Riset Mandiri</span>
+          <span class="badge" style="background:#334155; color:#94a3b8;">ISO 9241-11</span>
+        </div>
+        <h2 style="color:#c084fc;">🧭 Kuesioner Usability Sistem (SUS)</h2>
+        <p style="font-size:0.85rem; color:#cbd5e1; line-height:1.45;">
+          <strong>Pemberitahuan Penelitian:</strong> Bagian ini merupakan instrumen pengukuran independen (System Usability Scale) untuk mengevaluasi kelayakan antarmuka sistem. 
+          <em>Respon Anda TIDAK mempengaruhi nilai koding maupun skor permainan Anda.</em>
+        </p>
+      </div>
+      <div id="sus-items-wrapper"></div>
+      <div style="margin-top:12px;">
+        <label for="susFeedback" style="display:block; font-size:0.85rem; color:#cbd5e1; margin-bottom:4px; font-weight:600;">Saran & Masukan Pengguna (Opsional):</label>
+        <textarea id="susFeedback" placeholder="Tuliskan kendala teknis atau saran untuk penyempurnaan game edukasi ini..."></textarea>
+      </div>
+      <button id="submitSusBtn" class="btn btn-run" style="margin-top: 15px; background-color:#8b5cf6;">Kirim Kuesioner & Tampilkan Rapor 📊</button>
+      <p id="susError" class="status-msg-error"></p>
+    </div>
+  </div>
+
+  <!-- ========================================== -->
+  <!-- MODAL 5: RAPOR AKADEMIK & N-GAIN SCORE     -->
+  <!-- ========================================== -->
+  <div id="report-modal-container" class="hidden">
+    <div class="test-card-box">
+      <h2 style="color:#2ecc71; margin-top:0;">🏆 Rapor Evaluasi Penelitian</h2>
+      <p style="font-size: 13px; color: #94a3b8; margin-bottom: 12px;">Data efektivitas pembelajaran berbasis Game-Based Learning</p>
+      
+      <!-- Box Ringkasan N-Gain Riset -->
+      <div id="academic-gain-summary" class="academic-summary-box">
+        <!-- Diisi otomatis oleh kalkulator N-Gain -->
+      </div>
+
+      <button id="sendResearchDataBtn" class="btn btn-run" style="width: 100%;">📤 Kirim Laporan Riset ke Server</button>
+      <button id="downloadBackupBtn" class="btn btn-reset" style="width: 100%; margin-top: 8px;">💾 Unduh Cadangan Data (JSON)</button>
+      <p id="syncStatus" class="status-msg-sync"></p>
+    </div>
+  </div>
+
+</body>
+</html>
